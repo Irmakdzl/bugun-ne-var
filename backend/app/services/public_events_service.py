@@ -14,10 +14,13 @@ import httpx
 
 ISTANBUL_API = "https://kultur.istanbul/wp-json/wp/v2/event_listing"
 BURSA_API = "https://bapi.bursa.bel.tr/apigateway/acikveri/etkinlik"
+IZMIR_API = "https://acikveriwapi.izmir.bel.tr/KulturSanat/EtkinlikleriGetir"
+IZMIR_DATASET = "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri"
 
 CITY_CENTERS = {
     "İstanbul": (41.0082, 28.9784),
     "Bursa": (40.1885, 29.0610),
+    "İzmir": (38.4237, 27.1428),
 }
 
 CATEGORY_RULES = [
@@ -205,12 +208,48 @@ async def _fetch_bursa(client: httpx.AsyncClient) -> tuple[list[dict], list[str]
     return items, []
 
 
+async def _fetch_izmir(client: httpx.AsyncClient) -> tuple[list[dict], list[str]]:
+    response = await client.get(IZMIR_API)
+    response.raise_for_status()
+    rows = response.json()
+    items: list[dict] = []
+    for row in rows if isinstance(rows, list) else []:
+        start_date, start_time = parse_datetime(row.get("sonrakiSeansBaslangic"))
+        end_date, _ = parse_datetime(row.get("sonrakiSeansBitis"))
+        if not start_date or (end_date and end_date < date.today().isoformat()):
+            continue
+        categories = [t.get("ad") for t in (row.get("kategoriler") or []) if isinstance(t, dict)]
+        types = [t.get("ad") for t in (row.get("turler") or []) if isinstance(t, dict)]
+        description = clean_text(row.get("aciklama") or row.get("kisaAciklama") or "", 3000)
+        if end_date:
+            description = f"{description} Etkinlik tarihi: {start_date} - {end_date}.".strip()
+        event = base_event(
+            external_id=f"izmir-acikveri-{row.get('id')}",
+            source="İzmir Açık Veri",
+            title=row.get("ad") or "",
+            city="İzmir",
+            category=(categories + types)[0] if (categories or types) else "Diğer",
+            description=description,
+            venue="",
+            address="İzmir",
+            event_date=start_date,
+            event_time=start_time,
+            image_url=row.get("gorselUrl"),
+            source_url=IZMIR_DATASET,
+        )
+        event["_valid_until"] = end_date or start_date
+        event["_sort_date"] = max(start_date, date.today().isoformat())
+        items.append(event)
+    return items, []
+
+
 async def fetch_public_events(limit_istanbul: int = 40) -> dict:
     """Fetch current events from official sources that need no API key."""
     items: list[dict] = []
     errors: list[str] = []
     async with httpx.AsyncClient(headers=HEADERS, timeout=25, follow_redirects=True) as client:
         for name, fetcher in (("Kültür İstanbul", lambda: _fetch_istanbul(client, limit_istanbul)),
+                              ("İzmir Açık Veri", lambda: _fetch_izmir(client)),
                               ("Bursa Açık Veri", lambda: _fetch_bursa(client))):
             try:
                 found, found_errors = await fetcher()
@@ -220,8 +259,13 @@ async def fetch_public_events(limit_istanbul: int = 40) -> dict:
                 errors.append(f"{name}: {type(exc).__name__}")
 
     today = date.today().isoformat()
-    upcoming = [event for event in items if event.get("date") and event["date"] >= today]
-    upcoming.sort(key=lambda e: (e["date"], e.get("time") or ""))
+    upcoming = [
+        event for event in items
+        if event.get("date") and (event["date"] >= today or (event.get("_valid_until") or "") >= today)
+    ]
+    for event in upcoming:
+        event.pop("_valid_until", None)
+    upcoming.sort(key=lambda e: (e.pop("_sort_date", None) or e["date"], e.get("time") or ""))
 
     seen: set[tuple[str, str, str]] = set()
     unique: list[dict] = []

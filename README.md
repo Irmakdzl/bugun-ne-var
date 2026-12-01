@@ -266,16 +266,20 @@ git check-ignore -v backend/.env backend/.dev_secret_key frontend/node_modules f
 
 Canlı site: **https://irmakdzl.github.io/bugun-ne-var/**
 
-Bu yayın tamamen ücretsizdir: GitHub Pages (kredi kartı yok, sürekli ücretsiz), GitHub Actions (public repo için ücretsiz) ve Ticketmaster’ın ücretsiz API kotası kullanılır. Ücretli hosting, ücretli veritabanı veya deneme süresi olan servis yoktur.
+Bu yayın tamamen ücretsizdir: GitHub Pages (kredi kartı yok, sürekli ücretsiz), GitHub Actions (public repo için ücretsiz) ve resmî belediye/kültür portalarının anahtarsız açık veri API’leri kullanılır. Ücretli hosting, ücretli veritabanı veya deneme süresi olan servis yoktur.
 
 `.github/workflows/deploy-pages.yml` iş akışı günde dört kez ve her `main` push’unda:
 
-1. `TICKETMASTER_API_KEY` **repository secret**’inden gerçek etkinlikleri çeker (secret koda yazılmaz),
-2. `frontend/public/events.json` dosyasını üretir,
-3. frontend’i `/bugun-ne-var/` base path ile derler,
-4. GitHub Pages’e yayınlar.
+1. Anahtar gerektirmeyen resmî kaynaklardan güncel etkinlikleri çeker:
+   - İstanbul Kültür Sanat Portalı (`kultur.istanbul`) REST API,
+   - İzmir Büyükşehir Belediyesi Açık Veri API’si,
+   - Bursa Büyükşehir Belediyesi Açık Veri API’si.
+2. `TICKETMASTER_API_KEY` repository secret’ı eklenmişse Ticketmaster verisini de ekler; eklenmemişse bu adımı atlar (secret koda yazılmaz).
+3. `frontend/public/events.json` dosyasını üretir,
+4. frontend’i `/bugun-ne-var/` base path ile derler,
+5. GitHub Pages’e yayınlar.
 
-Anahtar henüz eklenmemişse sitesi yine açılır; ancak etkinlik listesi yerine “API anahtarı yapılandırılmamış” mesajı gösterilir. Gerçek verileri görmek için repo **Settings → Secrets and variables → Actions** yoluna `TICKETMASTER_API_KEY` secret’ını ekleyip workflow’u yeniden çalıştırmak yeterlidir. Bu adım ücretsizdir ve yalnızca sizin anahtarınızı gerektirir.
+Bu sayede **API anahtarı olmadan da canlı site gerçek etkinliklerle çalışır**. Ticketmaster anahtarı yalnızca ek veri/kapsam isterseniz gereklidir; ücretsizdir ve repo **Settings → Secrets and variables → Actions** yoluna `TICKETMASTER_API_KEY` olarak eklenir. Hiçbir ücretli servis kullanılmaz.
 
 ### Statik mod
 
@@ -288,8 +292,8 @@ GitHub Pages dağıtımında `VITE_STATIC_MODE=true` kullanılır:
 
 ## Bilinen Sınırlamalar
 
-- Gerçek etkinlik verisi için geçerli bir Ticketmaster API key gereklidir; anahtar olmadan listeler boş kalır ve `503` mesajı gösterilir.
-- Ticketmaster veri kalitesi ülkeye/şehre göre değişir; bazı etkinliklerde görsel, fiyat veya koordinat bulunmayabilir. Koordinat yoksa haritada şehir merkezi kullanılır ve adres alanında “şehir merkezi” notu eklenir.
+- Anahtarsız resmî kaynaklar İstanbul, İzmir ve Bursa ile sınırlıdır; diğer şehirler için Ticketmaster secret’ı eklenmesi gerekir (ücretsizdir).
+- Bazı etkinliklerde görsel, fiyat veya koordinat bulunmayabilir. Koordinat yoksa haritada şehir merkezi kullanılır.
 - JWT stateless olduğundan logout yalnızca istemci tarafında token’ı siler; sunucu tarafında token iptali (blacklist) uygulanmaz.
 - Varsayılan SQLite kurulumu tek sunucu/low-traffic kullanım içindir; yüksek trafik için `DATABASE_URL` ile PostgreSQL önerilir.
 - `SECRET_KEY` production’da mutlaka güçlü ve benzersiz bir değer olarak ortam değişkeninden verilmelidir; aksi halde uygulama başlatımda hata verir.
