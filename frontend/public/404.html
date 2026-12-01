@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bugün Ne Var?</title>
+    <script>
+      // GitHub Pages has no SPA fallback. Preserve the requested path and
+      // return to the app root; main.jsx restores it before Router mounts.
+      var base = '/bugun-ne-var';
+      var path = location.pathname.replace(new RegExp('^' + base), '') || '/';
+      sessionStorage.setItem('bnv:redirect', path + location.search + location.hash);
+      location.replace(base + '/');
+    </script>
+  </head>
+  <body>
+    <p>Uygulama yükleniyor…</p>
+  </body>
+</html>
