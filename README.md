@@ -266,12 +266,14 @@ git check-ignore -v backend/.env backend/.dev_secret_key frontend/node_modules f
 
 Canlı site: **https://irmakdzl.github.io/bugun-ne-var/**
 
-Bu yayın tamamen ücretsizdir: GitHub Pages (kredi kartı yok, sürekli ücretsiz), GitHub Actions (public repo için ücretsiz) ve resmî belediye/kültür portalarının anahtarsız açık veri API’leri kullanılır. Ücretli hosting, ücretli veritabanı veya deneme süresi olan servis yoktur.
+Bu yayın tamamen ücretsizdir: GitHub Pages (kredi kartı yok, sürekli ücretsiz), GitHub Actions (public repo için ücretsiz) ve resmî belediye/kültür portallarının anahtarsız açık veri API’leri kullanılır. Ücretli hosting, ücretli veritabanı veya deneme süresi olan servis yoktur.
 
 `.github/workflows/deploy-pages.yml` iş akışı günde dört kez ve her `main` push’unda:
 
 1. Anahtar gerektirmeyen resmî kaynaklardan güncel etkinlikleri çeker:
    - İstanbul Kültür Sanat Portalı (`kultur.istanbul`) REST API,
+   - Ankara Kültür Sanat Portalı (`kultursanat.ankara.bel.tr`),
+   - Antalya Büyükşehir Belediyesi Etkinlikler API’si,
    - İzmir Büyükşehir Belediyesi Açık Veri API’si,
    - Bursa Büyükşehir Belediyesi Açık Veri API’si.
 2. `TICKETMASTER_API_KEY` repository secret’ı eklenmişse Ticketmaster verisini de ekler; eklenmemişse bu adımı atlar (secret koda yazılmaz).
@@ -292,7 +294,7 @@ GitHub Pages dağıtımında `VITE_STATIC_MODE=true` kullanılır:
 
 ## Bilinen Sınırlamalar
 
-- Anahtarsız resmî kaynaklar İstanbul, İzmir ve Bursa ile sınırlıdır; diğer şehirler için Ticketmaster secret’ı eklenmesi gerekir (ücretsizdir).
+- Anahtarsız resmî kaynaklar İstanbul, Ankara, Antalya, İzmir ve Bursa’yı kapsar. Diğer şehirler için Ticketmaster secret’ı eklenmesi gerekir (API kotası ücretsizdir; kayıt şirket e-postası/onay isteyebilir).
 - Bazı etkinliklerde görsel, fiyat veya koordinat bulunmayabilir. Koordinat yoksa haritada şehir merkezi kullanılır.
 - JWT stateless olduğundan logout yalnızca istemci tarafında token’ı siler; sunucu tarafında token iptali (blacklist) uygulanmaz.
 - Varsayılan SQLite kurulumu tek sunucu/low-traffic kullanım içindir; yüksek trafik için `DATABASE_URL` ile PostgreSQL önerilir.

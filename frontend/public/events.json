@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:44:55.126911+00:00",
+  "generated_at": "2026-12-01T10:55:05.931787+00:00",
   "source": "Ticketmaster Discovery API v2",
   "cities": [
     "İstanbul",
@@ -220,6 +220,25 @@
       "id": 11
     },
     {
+      "external_id": "antalya-belediyesi-6b0d37389c5323bf31cf3864",
+      "source": "Antalya Büyükşehir Belediyesi",
+      "title": "ANTALYA KENT KÜLTÜRÜ BÜLTENİ",
+      "description": "Antalya Büyükşehir Belediyesi tarafından düzenlenen etkinlik. Etkinlik tarihi: 2026-12-01 - 2026-12-31.",
+      "category": "Diğer",
+      "city": "Antalya",
+      "venue": "",
+      "address": "Antalya",
+      "date": "2026-12-01",
+      "time": "00:00",
+      "price": "",
+      "is_free": false,
+      "image_url": "https://mcmsmedia.antalya.bel.tr/MediaFolder/6770156cf267483097290291/1b159fba-d1ee-4456-bf1c-a4785a155cb5.png",
+      "latitude": 36.8969,
+      "longitude": 30.7133,
+      "source_url": "https://www.antalya.bel.tr/tr/etkinlik-detay/antalya-kent-kulturu-aralik-ayi-bulteni?seans=6b0d37389c5323bf31cf3864&etkinlik=6b0d370a9c5323bf31cf3860",
+      "id": 12
+    },
+    {
       "external_id": "izmir-acikveri-6567d531-9da7-4d3a-8ebc-1d1b9730a909",
       "source": "İzmir Açık Veri",
       "title": "AASSM ARALIK 2026 PROGRAMI",
@@ -236,7 +255,26 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 12
+      "id": 13
+    },
+    {
+      "external_id": "ankara-kultursanat-karagoz-konsere-gidiyor",
+      "source": "Ankara Kültür Sanat",
+      "title": "KARAGÖZ KONSERE GİDİYOR",
+      "description": "Tiyatro Oyunu",
+      "category": "Konser",
+      "city": "Ankara",
+      "venue": "Ankara",
+      "address": "Ankara",
+      "date": "2026-12-01",
+      "time": "11:00",
+      "price": "",
+      "is_free": false,
+      "image_url": "https://kultursanat.ankara.bel.tr/storage/events/s3GU73WkjvFGDrLNzWst3qJVI1vlBnzhsrCmrmek.jpg",
+      "latitude": 39.9334,
+      "longitude": 32.8597,
+      "source_url": "https://kultursanat.ankara.bel.tr/event/karagoz-konsere-gidiyor",
+      "id": 14
     },
     {
       "external_id": "kultur-istanbul-43878",
@@ -255,7 +293,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/sanat-rotasi-6/",
-      "id": 13
+      "id": 15
     },
     {
       "external_id": "kultur-istanbul-43908",
@@ -274,7 +312,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/gazhane-felsefe-serisi-doga-filozofu-nasil-bilim-insani-oldu/",
-      "id": 14
+      "id": 16
     },
     {
       "external_id": "kultur-istanbul-43918",
@@ -293,7 +331,26 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/nefes-ve-vokal-atolyesi/",
-      "id": 15
+      "id": 17
+    },
+    {
+      "external_id": "ankara-kultursanat-sihirli-flut-sefika-kutluer-turk-iran-dostluk-konseri",
+      "source": "Ankara Kültür Sanat",
+      "title": "SİHİRLİ FLÜT ŞEFİKA KUTLUER – TÜRK-İRAN DOSTLUK KONSERİ",
+      "description": "“Kadim Medeniyetin Sesi” başlığıyla düzenlenen Türk-İran Dostluk Konseri, iki ülkenin yüzyıllara dayanan ortak müzik kültürünü sanatseverlerle buluşturuyor.",
+      "category": "Konser",
+      "city": "Ankara",
+      "venue": "Ankara",
+      "address": "Ankara",
+      "date": "2026-12-01",
+      "time": "20:00",
+      "price": "",
+      "is_free": false,
+      "image_url": "https://kultursanat.ankara.bel.tr/storage/events/7m7MexNK6324RD1A4KDTc81aS1Us6kfmE4SG8c3O.jpg",
+      "latitude": 39.9334,
+      "longitude": 32.8597,
+      "source_url": "https://kultursanat.ankara.bel.tr/event/sihirli-flut-sefika-kutluer-turk-iran-dostluk-konseri",
+      "id": 18
     },
     {
       "external_id": "izmir-acikveri-04a74eb4-c2c4-4144-bc77-fa7039cd7649",
@@ -312,7 +369,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 16
+      "id": 19
     },
     {
       "external_id": "izmir-acikveri-99b515e3-8746-4ce6-8c7d-79382f2e1572",
@@ -331,7 +388,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 17
+      "id": 20
     },
     {
       "external_id": "kultur-istanbul-43956",
@@ -350,7 +407,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/43956/",
-      "id": 18
+      "id": 21
     },
     {
       "external_id": "kultur-istanbul-43925",
@@ -369,7 +426,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/terasta-caz/",
-      "id": 19
+      "id": 22
     },
     {
       "external_id": "kultur-istanbul-43910",
@@ -388,7 +445,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/cok-dusunuyoruz-2/",
-      "id": 20
+      "id": 23
     },
     {
       "external_id": "izmir-acikveri-bf082387-135a-461b-bab4-0651c4a2f1e7",
@@ -407,7 +464,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 21
+      "id": 24
     },
     {
       "external_id": "izmir-acikveri-ec3c3924-c156-4dde-b7c1-53da88fbbf4f",
@@ -426,7 +483,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 22
+      "id": 25
     },
     {
       "external_id": "izmir-acikveri-362050f4-9028-47f9-84c4-03bc0caf1e71",
@@ -445,7 +502,26 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 23
+      "id": 26
+    },
+    {
+      "external_id": "ankara-kultursanat-kent-orkestrasi-ile-film-muzikleri-konseri",
+      "source": "Ankara Kültür Sanat",
+      "title": "KENT ORKESTRASI İLE FİLM MÜZİKLERİ KONSERİ",
+      "description": "Sinema tarihine damga vuran filmlerin unutulmaz müzikleri, Kent Orkestrası’nın yorumuyla sanatseverlerle buluşuyor.",
+      "category": "Konser",
+      "city": "Ankara",
+      "venue": "Ankara",
+      "address": "Ankara",
+      "date": "2026-12-03",
+      "time": "20:00",
+      "price": "",
+      "is_free": false,
+      "image_url": "https://kultursanat.ankara.bel.tr/storage/events/ixc3oQpS5nGyUSqvYEeAfM0ezFIL8NC0vxIMT4hU.jpg",
+      "latitude": 39.9334,
+      "longitude": 32.8597,
+      "source_url": "https://kultursanat.ankara.bel.tr/event/kent-orkestrasi-ile-film-muzikleri-konseri",
+      "id": 27
     },
     {
       "external_id": "izmir-acikveri-fb0091a8-7130-454a-93d8-561e077410ec",
@@ -464,7 +540,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 24
+      "id": 28
     },
     {
       "external_id": "izmir-acikveri-725f5367-6c88-40fd-9434-7131cba65eac",
@@ -483,7 +559,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 25
+      "id": 29
     },
     {
       "external_id": "izmir-acikveri-20422391-0fd0-44fe-be03-e7b4e86d19a7",
@@ -502,7 +578,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 26
+      "id": 30
     },
     {
       "external_id": "kultur-istanbul-43952",
@@ -521,7 +597,26 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/resim-okuma-atolyesi/",
-      "id": 27
+      "id": 31
+    },
+    {
+      "external_id": "kultur-istanbul-43961",
+      "source": "Kültür İstanbul",
+      "title": "Cümbüş Cemaat",
+      "description": "Blind’da gerçekleşecek konserde yerini almak ister misin? Geleneksel müzikleri kendilerine özgü yorumlarıyla buluşturan Cümbüş Cemaat, 4 Aralık’ta Blind sahnesinde. Kapasitesi sınırlı etkinlik için 1 Aralık Salı günü saat 16.00 itibarıyla Radar Türkiye üzerinden kayıt oluşturabilirsiniz. ❗️ Etkinlik için 18 yaş sınırı bulunmaktadır. 18 yaş altı giriş yapamayacaktır.",
+      "category": "Konser",
+      "city": "İstanbul",
+      "venue": "Blind",
+      "address": "Blind",
+      "date": "2026-12-04",
+      "time": "20:00",
+      "price": "",
+      "is_free": false,
+      "image_url": "https://kultur.istanbul/gorsel/2026/12/4ARALIK-CUMBUS-POST-scaled.jpg",
+      "latitude": 41.0082,
+      "longitude": 28.9784,
+      "source_url": "https://kultur.istanbul/etkinlik/cumbus-cemaat/",
+      "id": 32
     },
     {
       "external_id": "izmir-acikveri-7b73de69-4bbc-4f2b-8266-c330176c0a50",
@@ -540,7 +635,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 28
+      "id": 33
     },
     {
       "external_id": "kultur-istanbul-43959",
@@ -559,7 +654,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/krallarin-sazi-trompetle-ilk-nefes/",
-      "id": 29
+      "id": 34
     },
     {
       "external_id": "kultur-istanbul-43954",
@@ -578,7 +673,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/cop31-sonrasi-durum-degerlendirmesi/",
-      "id": 30
+      "id": 35
     },
     {
       "external_id": "izmir-acikveri-f4e43878-fc61-4087-8146-3b675e6a70c6",
@@ -597,7 +692,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 31
+      "id": 36
     },
     {
       "external_id": "kultur-istanbul-43793",
@@ -616,7 +711,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/kayip-renk-ajanlari-2/",
-      "id": 32
+      "id": 37
     },
     {
       "external_id": "kultur-istanbul-43933",
@@ -635,7 +730,7 @@
       "latitude": 41.0082,
       "longitude": 28.9784,
       "source_url": "https://kultur.istanbul/etkinlik/selin-akoglu-ile-dogaclama-tiyatro-atolyesi/",
-      "id": 33
+      "id": 38
     },
     {
       "external_id": "izmir-acikveri-596d0fea-6bab-44b4-f89c-08de33e55467",
@@ -654,7 +749,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 34
+      "id": 39
     },
     {
       "external_id": "izmir-acikveri-59e145f0-8377-49c8-af7d-cd34ba0d16e8",
@@ -673,7 +768,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 35
+      "id": 40
     },
     {
       "external_id": "izmir-acikveri-4174cd13-7c7c-4bb7-a3a5-eeddd48731ee",
@@ -692,7 +787,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 36
+      "id": 41
     },
     {
       "external_id": "izmir-acikveri-cc39399d-ccac-4b22-b77c-ea1b19f346f2",
@@ -711,7 +806,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 37
+      "id": 42
     },
     {
       "external_id": "izmir-acikveri-abc5c539-9b88-425b-b292-248b1354ef2d",
@@ -730,7 +825,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 38
+      "id": 43
     },
     {
       "external_id": "izmir-acikveri-e5288546-7978-40ac-a644-562719a39d3f",
@@ -749,7 +844,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 39
+      "id": 44
     },
     {
       "external_id": "izmir-acikveri-1840ea3d-ac1c-466c-a694-facd21e75c73",
@@ -768,7 +863,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 40
+      "id": 45
     },
     {
       "external_id": "izmir-acikveri-f0bebfa0-522a-4e7d-a0da-14516b5e124e",
@@ -787,7 +882,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 41
+      "id": 46
     },
     {
       "external_id": "izmir-acikveri-7f67784a-771f-42d2-9fa9-6bb301396d8d",
@@ -806,7 +901,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 42
+      "id": 47
     },
     {
       "external_id": "izmir-acikveri-7229c42b-2ffe-405d-a743-57a453943e33",
@@ -825,7 +920,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 43
+      "id": 48
     },
     {
       "external_id": "izmir-acikveri-a8b74cb0-2ba6-4f65-8419-fa8c97e6da17",
@@ -844,7 +939,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 44
+      "id": 49
     },
     {
       "external_id": "izmir-acikveri-104722ab-f99a-4df5-a254-7136101c6b31",
@@ -863,7 +958,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 45
+      "id": 50
     },
     {
       "external_id": "izmir-acikveri-4cef9728-98b0-4b56-98d7-f7cc654e7cb2",
@@ -882,7 +977,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 46
+      "id": 51
     },
     {
       "external_id": "izmir-acikveri-427bf101-7a5c-47cd-92f9-a107501d3914",
@@ -901,7 +996,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 47
+      "id": 52
     },
     {
       "external_id": "izmir-acikveri-09946c80-8962-42ba-b236-fad87384b7a3",
@@ -920,7 +1015,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 48
+      "id": 53
     },
     {
       "external_id": "izmir-acikveri-09de0606-a6a1-404a-9ffd-e83ebb009883",
@@ -939,7 +1034,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 49
+      "id": 54
     },
     {
       "external_id": "izmir-acikveri-c9cfebe8-d001-4f41-ad2f-7b94b99a151e",
@@ -958,7 +1053,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 50
+      "id": 55
     },
     {
       "external_id": "izmir-acikveri-c82eddba-c8db-45f7-91f5-cb64ce2aa2d1",
@@ -977,7 +1072,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 51
+      "id": 56
     },
     {
       "external_id": "izmir-acikveri-f64328d8-5998-4975-ba4c-83bf6580341f",
@@ -996,7 +1091,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 52
+      "id": 57
     },
     {
       "external_id": "izmir-acikveri-a0ba4c69-056a-4f15-88cc-91a2e9ea408d",
@@ -1015,7 +1110,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 53
+      "id": 58
     },
     {
       "external_id": "izmir-acikveri-5e1c2306-f198-42ae-8ac6-8d9418311ec0",
@@ -1034,7 +1129,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 54
+      "id": 59
     },
     {
       "external_id": "izmir-acikveri-951ab129-77cb-4c12-a848-bfcb6a46a4fc",
@@ -1053,7 +1148,7 @@
       "latitude": 38.4237,
       "longitude": 27.1428,
       "source_url": "https://acikveri.bizizmir.com/tr/dataset/kultur-sanat-etkinlikleri",
-      "id": 55
+      "id": 60
     }
   ],
   "errors": [
