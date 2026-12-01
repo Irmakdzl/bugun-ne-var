@@ -51,3 +51,12 @@ def test_logout_endpoint(client):
     r = client.post("/api/auth/logout")
     assert r.status_code == 200
     assert r.json() == {"ok": True}
+
+
+def test_validation_errors_do_not_echo_password(client):
+    r = client.post("/api/auth/register", json={
+        "name": "A", "email": "not-an-email", "password": "super-secret-password"
+    })
+    assert r.status_code == 422
+    assert "super-secret-password" not in r.text
+    assert r.json()["detail"] == "Geçersiz istek verisi."

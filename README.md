@@ -262,6 +262,30 @@ git check-ignore -v backend/.env backend/.dev_secret_key frontend/node_modules f
 
 ---
 
+## Ücretsiz Canlı Yayın (GitHub Pages)
+
+Canlı site: **https://irmakdzl.github.io/bugun-ne-var/**
+
+Bu yayın tamamen ücretsizdir: GitHub Pages (kredi kartı yok, sürekli ücretsiz), GitHub Actions (public repo için ücretsiz) ve Ticketmaster’ın ücretsiz API kotası kullanılır. Ücretli hosting, ücretli veritabanı veya deneme süresi olan servis yoktur.
+
+`.github/workflows/deploy-pages.yml` iş akışı günde dört kez ve her `main` push’unda:
+
+1. `TICKETMASTER_API_KEY` **repository secret**’inden gerçek etkinlikleri çeker (secret koda yazılmaz),
+2. `frontend/public/events.json` dosyasını üretir,
+3. frontend’i `/bugun-ne-var/` base path ile derler,
+4. GitHub Pages’e yayınlar.
+
+Anahtar henüz eklenmemişse sitesi yine açılır; ancak etkinlik listesi yerine “API anahtarı yapılandırılmamış” mesajı gösterilir. Gerçek verileri görmek için repo **Settings → Secrets and variables → Actions** yoluna `TICKETMASTER_API_KEY` secret’ını ekleyip workflow’u yeniden çalıştırmak yeterlidir. Bu adım ücretsizdir ve yalnızca sizin anahtarınızı gerektirir.
+
+### Statik mod
+
+GitHub Pages dağıtımında `VITE_STATIC_MODE=true` kullanılır:
+
+- Etkinlikler build sırasında çekilen gerçek `events.json` dosyasından gelir.
+- Arama, filtreleme, sıralama ve harita tarayıcıda çalışır.
+- Kayıt/giriş, favoriler ve kaydedilen etkinlikler IndexedDB’de tutulur; şifreler Web Crypto PBKDF2 ile hash’lenir, düz metin saklanmaz.
+- Bu modda oturum yalnızca aynı tarayıcıda geçerlidir (sunucu masrafı yoktur). Sunucu tarafı JWT/favori akışı korunur ve backend bir ücretsiz host’a bağlandığında `VITE_STATIC_MODE` kaldırılarak etkinleştirilir.
+
 ## Bilinen Sınırlamalar
 
 - Gerçek etkinlik verisi için geçerli bir Ticketmaster API key gereklidir; anahtar olmadan listeler boş kalır ve `503` mesajı gösterilir.
@@ -269,3 +293,4 @@ git check-ignore -v backend/.env backend/.dev_secret_key frontend/node_modules f
 - JWT stateless olduğundan logout yalnızca istemci tarafında token’ı siler; sunucu tarafında token iptali (blacklist) uygulanmaz.
 - Varsayılan SQLite kurulumu tek sunucu/low-traffic kullanım içindir; yüksek trafik için `DATABASE_URL` ile PostgreSQL önerilir.
 - `SECRET_KEY` production’da mutlaka güçlü ve benzersiz bir değer olarak ortam değişkeninden verilmelidir; aksi halde uygulama başlatımda hata verir.
+- GitHub Pages statik modunda hesaplar yalnızca kullanılan tarayıcıda saklanır; cihazlar arası senkronizasyon için backend’in ücretsiz bir host’a bağlanması gerekir. Bu, ücretli servis kullanmadan elde edilebilen en güvenli sınırdır.

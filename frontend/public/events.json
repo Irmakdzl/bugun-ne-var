@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-01T10:00:16.375209+00:00",
+  "source": "Ticketmaster Discovery API v2",
+  "cities": [
+    "İstanbul",
+    "Ankara",
+    "İzmir",
+    "Eskişehir",
+    "Antalya",
+    "Bursa"
+  ],
+  "items": [],
+  "errors": [
+    "İstanbul: TICKETMASTER_API_KEY yapılandırılmamış. .env dosyasına ücretsiz Ticketmaster API anahtarınızı ekleyin.",
+    "Ankara: TICKETMASTER_API_KEY yapılandırılmamış. .env dosyasına ücretsiz Ticketmaster API anahtarınızı ekleyin.",
+    "İzmir: TICKETMASTER_API_KEY yapılandırılmamış. .env dosyasına ücretsiz Ticketmaster API anahtarınızı ekleyin.",
+    "Eskişehir: TICKETMASTER_API_KEY yapılandırılmamış. .env dosyasına ücretsiz Ticketmaster API anahtarınızı ekleyin.",
+    "Antalya: TICKETMASTER_API_KEY yapılandırılmamış. .env dosyasına ücretsiz Ticketmaster API anahtarınızı ekleyin.",
+    "Bursa: TICKETMASTER_API_KEY yapılandırılmamış. .env dosyasına ücretsiz Ticketmaster API anahtarınızı ekleyin."
+  ],
+  "error": "TICKETMASTER_API_KEY yapılandırılmamış veya API şu anda yanıt vermiyor. Etkinlikler yayınlandığında yeniden görünecek."
+}
