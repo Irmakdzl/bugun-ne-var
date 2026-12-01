@@ -281,7 +281,7 @@ Anahtar henüz eklenmemişse sitesi yine açılır; ancak etkinlik listesi yerin
 
 GitHub Pages dağıtımında `VITE_STATIC_MODE=true` kullanılır:
 
-- Etkinlikler build sırasında çekilen gerçek `events.json` dosyasından gelir.
+- Etkinlikler build sırasında anahtarsız resmî açık veri kaynaklarından (ve varsa Ticketmaster secret’ından) çekilen gerçek `events.json` dosyasından gelir.
 - Arama, filtreleme, sıralama ve harita tarayıcıda çalışır.
 - Kayıt/giriş, favoriler ve kaydedilen etkinlikler IndexedDB’de tutulur; şifreler Web Crypto PBKDF2 ile hash’lenir, düz metin saklanmaz.
 - Bu modda oturum yalnızca aynı tarayıcıda geçerlidir (sunucu masrafı yoktur). Sunucu tarafı JWT/favori akışı korunur ve backend bir ücretsiz host’a bağlandığında `VITE_STATIC_MODE` kaldırılarak etkinleştirilir.

@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.services.public_events_service import fetch_public_events  # noqa: E402
 from app.services.ticketmaster_service import fetch_ticketmaster_events  # noqa: E402
 
 CITIES = ["İstanbul", "Ankara", "İzmir", "Eskişehir", "Antalya", "Bursa"]
@@ -36,6 +37,12 @@ async def main() -> None:
             continue
         items.extend(result.get("events") or [])
 
+    # Official, key-free sources keep the site useful even without a
+    # Ticketmaster secret. They are free forever and need no account.
+    public = await fetch_public_events()
+    items.extend(public.get("items") or [])
+    errors.extend(public.get("errors") or [])
+
     seen: set[tuple[str, str]] = set()
     unique: list[dict] = []
     for event in items:
@@ -45,7 +52,11 @@ async def main() -> None:
         seen.add(key)
         unique.append(event)
 
-    unique.sort(key=lambda e: (e.get("date") or date.max, e.get("time") or ""))
+    def sort_date(event: dict) -> str:
+        value = event.get("date")
+        return value.isoformat() if hasattr(value, "isoformat") else str(value or "9999-12-31")
+
+    unique.sort(key=lambda e: (sort_date(e), e.get("time") or ""))
     for index, event in enumerate(unique, start=1):
         event["id"] = index
 

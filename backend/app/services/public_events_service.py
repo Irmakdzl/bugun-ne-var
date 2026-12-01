@@ -1,0 +1,235 @@
+"""Key-free, permanently-free public event sources.
+
+These are official open data / public WordPress endpoints. They are fetched
+during the GitHub Actions build, so no API key or browser secret is needed.
+"""
+
+import asyncio
+import html
+import json
+import re
+from datetime import date, datetime
+
+import httpx
+
+ISTANBUL_API = "https://kultur.istanbul/wp-json/wp/v2/event_listing"
+BURSA_API = "https://bapi.bursa.bel.tr/apigateway/acikveri/etkinlik"
+
+CITY_CENTERS = {
+    "İstanbul": (41.0082, 28.9784),
+    "Bursa": (40.1885, 29.0610),
+}
+
+CATEGORY_RULES = [
+    ("konser", "Konser"), ("müzik", "Konser"), ("caz", "Konser"),
+    ("tiyatro", "Tiyatro"), ("sergi", "Sergi"), ("sinema", "Sinema"),
+    ("festival", "Festival"), ("şenlik", "Festival"),
+    ("atölye", "Atölye"), ("eğitim", "Atölye"), ("workshop", "Atölye"),
+    ("söyleşi", "Söyleşi"), ("konferans", "Söyleşi"), ("panel", "Söyleşi"),
+    ("spor", "Spor"), ("çocuk", "Atölye"),
+]
+
+HEADERS = {"User-Agent": "BugunNeVar/1.0 (+https://github.com/Irmakdzl/bugun-ne-var)"}
+
+
+def clean_text(value: str | None, limit: int = 700) -> str:
+    if not value:
+        return ""
+    text = html.unescape(re.sub(r"<[^>]+>", " ", str(value)))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
+
+
+def map_category(value: str | None) -> str:
+    text = (value or "").casefold()
+    for needle, mapped in CATEGORY_RULES:
+        if needle in text:
+            return mapped
+    return "Diğer"
+
+
+def parse_datetime(value: str | None) -> tuple[str | None, str | None]:
+    if not value:
+        return None, None
+    text = str(value).strip().replace("T", " ")
+    try:
+        dt = datetime.fromisoformat(text[:19])
+    except ValueError:
+        match = re.search(r"(\d{4})-(\d{2})-(\d{2})", text)
+        if not match:
+            return None, None
+        dt = datetime(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    time_value = dt.strftime("%H:%M") if (dt.hour or dt.minute) else None
+    return dt.date().isoformat(), time_value
+
+
+def extract_json_ld(html_text: str, field: str) -> str | None:
+    match = re.search(rf'"{re.escape(field)}"\s*:\s*"((?:[^"\\]|\\.)*)"', html_text or "")
+    if not match:
+        return None
+    raw = match.group(1)
+    try:
+        return json.loads(f'"{raw}"')
+    except (ValueError, TypeError):
+        return raw.replace("\\/", "/")
+
+
+def base_event(*, external_id: str, source: str, title: str, city: str, category: str,
+               description: str = "", venue: str = "", address: str = "",
+               event_date: str | None = None, event_time: str | None = None,
+               price: str = "", is_free: bool = False, image_url: str | None = None,
+               latitude: float | None = None, longitude: float | None = None,
+               source_url: str | None = None) -> dict:
+    if latitude is None or longitude is None:
+        latitude, longitude = CITY_CENTERS.get(city, (41.0082, 28.9784))
+    return {
+        "external_id": external_id,
+        "source": source,
+        "title": clean_text(title, 180) or "Etkinlik",
+        "description": clean_text(description),
+        "category": map_category(category) if category else "Diğer",
+        "city": city,
+        "venue": clean_text(venue, 120),
+        "address": clean_text(address, 180),
+        "date": event_date,
+        "time": event_time,
+        "price": clean_text(price, 60),
+        "is_free": bool(is_free),
+        "image_url": image_url or None,
+        "latitude": latitude,
+        "longitude": longitude,
+        "source_url": source_url or None,
+    }
+
+
+async def _fetch_istanbul(client: httpx.AsyncClient, limit: int) -> tuple[list[dict], list[str]]:
+    errors: list[str] = []
+    response = await client.get(ISTANBUL_API, params={
+        "per_page": limit, "_embed": "wp:term", "orderby": "date", "order": "desc",
+    })
+    response.raise_for_status()
+    posts = response.json()
+
+    sem = asyncio.Semaphore(6)
+
+    async def detail(post: dict) -> dict | None:
+        link = post.get("link") or ""
+        start_date, start_time = None, None
+        image_url = None
+        location_address = ""
+        if link:
+            async with sem:
+                page = await client.get(link)
+            if page.is_success:
+                start_date, start_time = parse_datetime(extract_json_ld(page.text, "startDate"))
+                image_url = extract_json_ld(page.text, "image")
+                location_address = extract_json_ld(page.text, "address") or ""
+        if not start_date:
+            # The post date is not the event date; skip undated entries rather
+            # than showing wrong information.
+            return None
+
+        term_groups = (post.get("_embed") or {}).get("wp:term") or []
+        venue = ""
+        types: list[str] = []
+        if term_groups:
+            venue = clean_text((term_groups[0][0].get("name") if term_groups[0] else ""), 120)
+            for term in term_groups[1] if len(term_groups) > 1 else []:
+                types.append(html.unescape(term.get("name") or ""))
+        if not image_url:
+            media = (post.get("_embed") or {}).get("wp:featuredmedia") or []
+            if media:
+                image_url = media[0].get("source_url")
+        venue = venue or location_address
+        title = html.unescape((post.get("title") or {}).get("rendered") or "")
+        description = (post.get("content") or {}).get("rendered") or ""
+        plain_description = clean_text(description, 3000)
+        is_free = any("ücretsiz" in t.casefold() for t in types) or "ücretsiz" in plain_description.casefold()
+        category_value = next((t for t in types if "ücretsiz" not in t.casefold()), "")
+        category = map_category(category_value)
+        if category == "Diğer":
+            category = map_category(f"{title} {plain_description[:400]}")
+
+        return base_event(
+            external_id=f"kultur-istanbul-{post.get('id')}",
+            source="Kültür İstanbul",
+            title=title,
+            city="İstanbul",
+            category=category,
+            description=description,
+            venue=venue,
+            address=location_address or venue,
+            event_date=start_date,
+            event_time=start_time,
+            price="Ücretsiz" if is_free else "",
+            is_free=is_free,
+            image_url=image_url,
+            source_url=link,
+        )
+
+    results = await asyncio.gather(*(detail(post) for post in posts), return_exceptions=True)
+    items: list[dict] = []
+    for result in results:
+        if isinstance(result, Exception):
+            errors.append(f"Kültür İstanbul detay: {type(result).__name__}")
+        elif result:
+            items.append(result)
+    return items, errors
+
+
+async def _fetch_bursa(client: httpx.AsyncClient) -> tuple[list[dict], list[str]]:
+    response = await client.get(BURSA_API)
+    response.raise_for_status()
+    rows = response.json()
+    items: list[dict] = []
+    for row in rows if isinstance(rows, list) else []:
+        event_date, event_time = parse_datetime(row.get("tarih_baslama"))
+        if not event_date:
+            continue
+        items.append(base_event(
+            external_id=f"bursa-acikveri-{row.get('id')}",
+            source="Bursa Açık Veri",
+            title=row.get("adi") or "",
+            city="Bursa",
+            category=row.get("kategori") or "Diğer",
+            description=row.get("icerik") or "",
+            venue=row.get("mekan") or row.get("diger_mekan") or "",
+            address=row.get("diger_mekan") or row.get("mekan") or "",
+            event_date=event_date,
+            event_time=event_time,
+            image_url=row.get("foto_url"),
+            latitude=row.get("latitude"),
+            longitude=row.get("longitude"),
+            source_url=row.get("link"),
+        ))
+    return items, []
+
+
+async def fetch_public_events(limit_istanbul: int = 40) -> dict:
+    """Fetch current events from official sources that need no API key."""
+    items: list[dict] = []
+    errors: list[str] = []
+    async with httpx.AsyncClient(headers=HEADERS, timeout=25, follow_redirects=True) as client:
+        for name, fetcher in (("Kültür İstanbul", lambda: _fetch_istanbul(client, limit_istanbul)),
+                              ("Bursa Açık Veri", lambda: _fetch_bursa(client))):
+            try:
+                found, found_errors = await fetcher()
+                items.extend(found)
+                errors.extend(found_errors)
+            except Exception as exc:
+                errors.append(f"{name}: {type(exc).__name__}")
+
+    today = date.today().isoformat()
+    upcoming = [event for event in items if event.get("date") and event["date"] >= today]
+    upcoming.sort(key=lambda e: (e["date"], e.get("time") or ""))
+
+    seen: set[tuple[str, str, str]] = set()
+    unique: list[dict] = []
+    for event in upcoming:
+        key = (event["title"], event["date"], event["city"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(event)
+
+    return {"items": unique, "errors": errors}
